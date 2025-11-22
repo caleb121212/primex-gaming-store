@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeX - Gaming Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 4rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #999;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 1rem 0.5rem 2rem;
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            color: #fff;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: #999;
+        }
+
+        .support-btn {
+            padding: 0.5rem 1.2rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .support-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===========================
+           HERO SECTION (MODIFICADO)
+        ============================*/
+        .hero {
+            margin-top: 80px;
+            position: relative;
+            width: 100%;
+            height: 713px; /* CAMBIO */
+            background-image: url("assets/img/fondoMousePrincipal.png"); /* CAMBIO */
+            background-size: cover;  /* CAMBIO */
+            background-position: center right; /* CAMBIO */
+            background-repeat: no-repeat; /* CAMBIO */
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-image img { display: none !important; } /* CAMBIO */
+
+        .hero-content {
+            position: relative;
+            max-width: 1440px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            color: #999;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .hero-description {
+            font-size: 0.95rem;
+            color: #999;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            padding: 0.9rem 2.2rem;
+            background: #fff;
+            border: none;
+            border-radius: 25px;
+            color: #000;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #e5e5e5;
+            transform: translateY(-2px);
+        }
+
+        /* Product Cards */
+        .product-cards {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem 4rem;
+            max-width: 1440px;
+            margin: -100px auto 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .product-card {
+            flex: 1;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            background: rgba(30, 30, 30, 0.9);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===========================
+           AJUSTE EXACTO PRODUCT CARDS  
+        =========================== */
+
+        .product-card-image {
+            width: 100%;            /* CAMBIO */
+            height: 160px;          /* CAMBIO */
+            object-fit: cover;      /* CAMBIO */
+            object-position: center;/* CAMBIO */
+            display: block;         /* CAMBIO */
+        }
+
+        .product-card-title {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Gaming Section */
+        .gaming-section {
+            padding: 8rem 4rem;
+            max-width: 1440px;
+            margin: 0 auto;
+            background: #000;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            color: #999;
+            margin-bottom: 4rem;
+            font-size: 1rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .equipment-card {
+            background: #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .equipment-card-image {
+            max-width: 100%;
+            object-fit: contain;
+            object-position: center;
+            padding: 2rem;
+        }
+
+        .equipment-card:nth-child(1) .equipment-card-image {
+            width: 386px;
+            height: 429px;
+        }
+
+        .equipment-card:nth-child(2) .equipment-card-image {
+            width: 433px;
+            height: 481px;
+        }
+
+        .equipment-card:nth-child(3) .equipment-card-image {
+            width: 386px;
+            height: 429px;
+        }
+
+        .equipment-card-title {
+            padding: 1.5rem 2rem 2rem 2rem;
+            text-align: left;
+        }
+
+        .equipment-card h3 {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .nav-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">PrimeX</div>
+            <ul class="nav-links">
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a href="#monitores">Monitores</a></li>
+                <li><a href="#mouse">Mouse</a></li>
+                <li><a href="#audifonos">Audífonos</a></li>
+                <li><a href="#teclados">Teclados</a></li>
+                <li><a href="#sillas">Sillas gamers</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Búsqueda">
+                </div>
+                <button class="icon-btn">🛒</button>
+                <button class="icon-btn">👤</button>
+                <a href="#soporte" class="support-btn">Soporte 👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-label">PRIMEX SERIES</div>
+                <h1 class="hero-title">PRECISIÓN SIN LÍMITES.<br>AHORA MÁS LIGERO.</h1>
+                <p class="hero-description">
+                    El PrimeX VERTEX S1 ha sido diseñado junto a jugadores profesionales de e-sports
+                    para ofrecer máxima velocidad, control y comodidad. Su estructura ultraligera
+                    y forma ergonómica se adaptan a cada movimiento, redefinido tu manera de jugar.
+                </p>
+                <button class="cta-btn">Más información</button>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+    </section>
+
+    <!-- Product Cards -->
+    <div class="product-cards">
+        <div class="product-card">
+            <img src="assets/img/PX7.png" alt="PX7" class="product-card-image">
+            <div class="product-card-title"><h3>PX7</h3></div>
+        </div>
+        <div class="product-card">
+            <img src="assets/img/VERTEX S1.png" alt="VERTEX S1" class="product-card-image">
+            <div class="product-card-title"><h3>VERTEX S1</h3></div>
+        </div>
+        <div class="product-card">
+            <img src="assets/img/VORTEX K60.png" alt="VORTEX K60" class="product-card-image">
+            <div class="product-card-title"><h3>VORTEX K60</h3></div>
+        </div>
+    </div>
+
+    <!-- Gaming Equipment -->
+    <section class="gaming-section">
+        <h2 class="section-title">EQUIPO PARA GAMING AVANZADO</h2>
+        <p class="section-subtitle">Juega a tope con el mejor equipo para gaming de PrimeX.</p>
+
+        <div class="equipment-grid">
+            <div class="equipment-card">
+                <img src="assets/img/RATONES GAMING.png" class="equipment-card-image">
+                <div class="equipment-card-title"><h3>RATONES GAMING</h3></div>
+            </div>
+            <div class="equipment-card">
+                <img src="assets/img/TECLADOS GAMING.png" class="equipment-card-image">
+                <div class="equipment-card-title"><h3>TECLADOS GAMING</h3></div>
+            </div>
+            <div class="equipment-card">
+                <img src="assets/img/SILLAS GAMER.png" class="equipment-card-image">
+                <div class="equipment-card-title"><h3>SILLAS GAMER</h3></div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-button">←</button>
+            <button class="nav-button">→</button>
+        </div>
+    </section>
+</body>
+</html>
